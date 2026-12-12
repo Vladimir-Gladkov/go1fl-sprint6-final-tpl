@@ -9,17 +9,19 @@ import (
 
 func AutoMorse(data string) (string, error) {
 	// Проверяем пустую строку
-	if data == "" {
+	if strings.TrimSpace(data) == "" {
 		return "", errors.New("data is empty")
 	}
 	// Очистка строки
-	cleaned := strings.ReplaceAll(data, "-", "")
-	cleaned = strings.ReplaceAll(cleaned, ".", "")
-	cleaned = strings.ReplaceAll(cleaned, " ", "")
+	cleaned := strings.NewReplacer(
+		".", "", "-", "",
+		" ", "", "\n", "", "\r", "", "\t", "",
+	).Replace(data)
+
 	// Обнаружили обычный текст, переводим его в Морзе.
 	if cleaned != "" {
-		return morse.ToMorse(strings.ToLower(data)), nil
+		return morse.ToMorse(data), nil
 	}
 	// Обнаружили символы Морзе, переводим их в текст
-	return morse.ToText(strings.ToLower(data)), nil
+	return morse.ToText(data), nil
 }
