@@ -9,13 +9,13 @@ import (
 
 func main() {
 	//создаем логгер
-	logger := log.New(os.Stdout."INFO: ", log.Ldate|log.Ltime)
+	logger := log.New(os.Stdout, "INFO: ", log.Ldate|log.Ltime)
 
 	//создаем сервер
-	srv:= server.NewServer(logger)
+	srv := server.NewServer(logger)
 
 	//запускаем сервер
-	if err:=srv.ListenAndServe(); err != nil {
+	if err := srv.ListenAndServe(); err != nil {
 		logger.Fatal(err)
 	}
 
